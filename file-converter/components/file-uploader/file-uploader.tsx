@@ -41,14 +41,21 @@ export default function FileUploader() {
 
     }
     
+    // Dropdown for choosing what file format to convert to
     if (file && isConverting && !fileTargetFormat) {
-        //Menu for choosing what file format to convert to
+        return (
+            <div>
+                
+            </div>
+        );
     }
 
+    // Conversion Progress Bar
     if (file && !fileConverted && isConverting && fileTargetFormat) {
         return <LoadingBar progress={uploadProgress} /> //make this asynchronous, and timeout if conversion fails
     }
 
+    // Conversion Complete, Download File
     if (file && fileConverted && isConverting && fileTargetFormat) {
         PromptClientDownload({ file: fileConverted });
         setFile(null);
