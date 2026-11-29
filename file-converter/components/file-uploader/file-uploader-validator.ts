@@ -2,9 +2,9 @@ import data from "../../data/conversion.json";
 
 export function validateFile(file: File): boolean {
     const allowedTypes = Object.keys(data);
+    const fileExtension = file.name.split(".").pop()?.toLowerCase();
 
-    if (!allowedTypes.includes(file.type)) {
-        //alert('Invalid file type. Please upload one of the allowed file types: ' + allowedTypes.join(', '));
+    if (!fileExtension || !allowedTypes.includes(fileExtension)) {
         return false;
     }
 
