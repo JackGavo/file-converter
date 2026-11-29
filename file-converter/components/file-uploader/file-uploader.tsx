@@ -14,23 +14,25 @@ export default function FileUploader() {
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
     const [isDragging, setIsDragging] = useState(false);
-    const handleFile = (file: File | undefined) => {
-        if (!file) return;
+    const handleFile = (fileBeingUploaded: File | undefined) => {
+        setErrorMessage("");
 
-        if (!validateFile(file)) {
+        if (!fileBeingUploaded) return;
+
+        if (!validateFile(fileBeingUploaded)) {
             setIsUploading(false);
             setErrorMessage("Invalid file type or size.");
             return;
         };
 
-        setFile(file);
+        setFile(fileBeingUploaded);
         setIsUploading(true);
         setUploadProgress(0);
-             
+        
     }
 
     if (isUploading) {
-        return <LoadingBar progress={50} />
+        return <LoadingBar progress={uploadProgress} />
     }
 
     return (
