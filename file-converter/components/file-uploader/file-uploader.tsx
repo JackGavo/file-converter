@@ -5,34 +5,56 @@ import {useState} from "react";
 import data from "../../data/page.json";
 import { validateFile } from "./file-uploader-validator";
 import { LoadingBar } from "../loading-bar/loading-bar";
+import { PromptClientDownload } from "../downloader/downloader";
 
 export default function FileUploader() {
 
     const [file, setFile] = useState<File | null>(null);
-    const [isUploading, setIsUploading] = useState(false);
+    const [fileTargetFormat, setFileTargetFormat] = useState<string | null>(null);
+    const [fileConverted, setFileConverted] = useState<File | null>(null);
+    const [isConverting, setIsConverting] = useState(false);
     const [uploadProgress, setUploadProgress] = useState(0);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [isDragging, setIsDragging] = useState(false);
     
     const handleFile = (fileBeingUploaded: File | undefined) => {
-        setErrorMessage("");
+        setErrorMessage(null);
 
-        if (!fileBeingUploaded) return;
-
-        if (!validateFile(fileBeingUploaded)) {
-            setIsUploading(false);
+        if (fileBeingUploaded) {
+            setFile(fileBeingUploaded);
+        }
+        else
+        {
+            setErrorMessage("No file selected.");
+        }
+        
+        if (fileBeingUploaded && !validateFile(fileBeingUploaded)) {
             setErrorMessage("Invalid file type or size.");
-            return;
         };
 
-        setFile(fileBeingUploaded);
-        setIsUploading(true);
+        //Add logic to choose what file to convert to
+        setIsConverting(true);
         setUploadProgress(0);
-        
+
+        setIsConverting(false);
+        setUploadProgress(0);
+
+    }
+    
+    if (file && isConverting && !fileTargetFormat) {
+        //Menu for choosing what file format to convert to
     }
 
-    if (isUploading) {
+    if (file && isConverting && fileTargetFormat) {
         return <LoadingBar progress={uploadProgress} />
+    }
+
+    if (file && fileConverted && isConverting && fileTargetFormat) {
+        PromptClientDownload({ file: fileConverted });
+        setFile(null);
+        setIsConverting(false);
+        setFileTargetFormat(null);
+        setFileConverted(null);
     }
 
     return (
@@ -66,8 +88,15 @@ export default function FileUploader() {
                     setIsDragging(false);
                     handleFile(e.dataTransfer.files[0]);
                 }}
+
+                onClick={() => setErrorMessage(null)}
             >
-                <input id="file-input" type="file" className="hidden" />
+                <input 
+                    id="file-input"
+                    type="file"
+                    className="hidden"
+                    onChange={(e) => handleFile(e.target.files?.[0])}
+                />
                 {data.uploadButtonText}
             </label>
         </div>
