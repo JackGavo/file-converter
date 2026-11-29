@@ -12,8 +12,8 @@ export default function FileUploader() {
     const [isUploading, setIsUploading] = useState(false);
     const [uploadProgress, setUploadProgress] = useState(0);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
     const [isDragging, setIsDragging] = useState(false);
+    
     const handleFile = (fileBeingUploaded: File | undefined) => {
         setErrorMessage("");
 
