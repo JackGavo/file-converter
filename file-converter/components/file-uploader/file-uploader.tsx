@@ -3,7 +3,7 @@
 import {useState} from "react";
 
 import data from "../../data/page.json";
-import { validateFile } from "./file-uploader-validator";
+import { validateFile } from "../validator/validator";
 import { LoadingBar } from "../loading-bar/loading-bar";
 import { PromptClientDownload } from "../downloader/downloader";
 
@@ -45,8 +45,8 @@ export default function FileUploader() {
         //Menu for choosing what file format to convert to
     }
 
-    if (file && isConverting && fileTargetFormat) {
-        return <LoadingBar progress={uploadProgress} />
+    if (file && !fileConverted && isConverting && fileTargetFormat) {
+        return <LoadingBar progress={uploadProgress} /> //make this asynchronous, and timeout if conversion fails
     }
 
     if (file && fileConverted && isConverting && fileTargetFormat) {
