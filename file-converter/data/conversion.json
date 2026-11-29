@@ -1,0 +1,8 @@
+{
+    "jpg": ["png", "webp", "bmp", "pdf"],
+    "jpeg": ["png", "webp", "bmp", "pdf"],
+    "png": ["jpg", "webp", "bmp", "pdf"],
+    "webp": ["jpg", "png", "bmp", "pdf"],
+    "bmp": ["jpg", "png", "webp", "pdf"],
+    "pdf": ["jpg", "png", "webp"]
+}

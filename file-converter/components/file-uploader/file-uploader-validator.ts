@@ -1,7 +1,7 @@
-import data from "../../data/page.json";
+import data from "../../data/conversion.json";
 
 export function validateFile(file: File): boolean {
-    const allowedTypes = data.allowedFileTypes;
+    const allowedTypes = Object.keys(data);
 
     if (!allowedTypes.includes(file.type)) {
         //alert('Invalid file type. Please upload one of the allowed file types: ' + allowedTypes.join(', '));
