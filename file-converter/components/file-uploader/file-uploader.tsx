@@ -41,6 +41,17 @@ export default function FileUploader() {
 
     }
     
+    const handleConvert = () => {
+        if (!fileTargetFormat) {
+            setErrorMessage("Please select a file format.");
+            return;
+        }
+
+        setErrorMessage(null);
+        setUploadProgress(0);
+        setIsConverting(true);
+    };
+
     // Dropdown for choosing what file format to convert to
     if (file && isConverting && !fileTargetFormat) {
         return (
