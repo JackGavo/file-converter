@@ -6,6 +6,7 @@ import data from "../../data/page.json";
 import { validateFile } from "../validator/validator";
 import { LoadingBar } from "../loading-bar/loading-bar";
 import { PromptClientDownload } from "../downloader/downloader";
+import { GetAvailableTypesForFile } from "../converter/converter";
 
 export default function FileUploader() {
 
@@ -53,10 +54,61 @@ export default function FileUploader() {
     };
 
     // Dropdown for choosing what file format to convert to
-    if (file && isConverting && !fileTargetFormat) {
+    if (file && !isConverting) {
+        const availableFormats = GetAvailableTypesForFile(file);
+
         return (
-            <div>
-                
+            <div className="flex w-full flex-col gap-4">
+
+                {errorMessage && (
+                    <p className="text-center text-red-500">
+                        {errorMessage}
+                    </p>
+                )}
+
+                <p className="text-center font-semibold">
+                    Convert {file.name} to:
+                </p>
+
+                <select
+                    value={fileTargetFormat ?? ""}
+                    onChange={(e) => {
+                        setFileTargetFormat(e.target.value);
+                        setErrorMessage(null);
+                    }}
+                    className="w-full rounded-md border p-4"
+                >
+                    <option value="" disabled>
+                        Select a file format
+                    </option>
+
+                    {availableFormats.map((format) => (
+                        <option key={format} value={format}>
+                            {format.toUpperCase()}
+                        </option>
+                    ))}
+                </select>
+
+                <button
+                    onClick={handleConvert}
+                    className="w-full cursor-pointer rounded-md
+                        bg-black p-4 text-white
+                        dark:bg-white dark:text-black"
+                >
+                    Convert
+                </button>
+
+                <button
+                    onClick={() => {
+                        setFile(null);
+                        setFileTargetFormat(null);
+                        setErrorMessage(null);
+                    }}
+                    className="cursor-pointer text-sm text-zinc-500"
+                >
+                    Choose another file
+                </button>
+
             </div>
         );
     }
