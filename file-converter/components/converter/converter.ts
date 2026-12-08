@@ -11,14 +11,9 @@ export async function ConvertFile(
     targetFormat: string
 ): Promise<File> {
 
-    const mimeTypes: Record<string, string> = {
-        jpg: "image/jpeg",
-        jpeg: "image/jpeg",
-        png: "image/png",
-        webp: "image/webp"
-    };
-
-    const mimeType = mimeTypes[targetFormat.toLowerCase()];
+    const mimeType = conversion[
+            targetFormat.toLowerCase() as keyof typeof conversion
+        ]?.mimeType;
 
     if (!mimeType) {
         throw new Error("Unsupported conversion format.");
