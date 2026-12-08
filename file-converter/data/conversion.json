@@ -1,8 +1,26 @@
 {
-    "jpg": ["png", "webp", "bmp", "pdf"],
-    "jpeg": ["png", "webp", "bmp", "pdf"],
-    "png": ["jpg", "webp", "bmp", "pdf"],
-    "webp": ["jpg", "png", "bmp", "pdf"],
-    "bmp": ["jpg", "png", "webp", "pdf"],
-    "pdf": ["jpg", "png", "webp"]
+    "jpg": {
+        "mimeType": "image/jpeg",
+        "convertsTo": ["png", "webp", "bmp", "pdf"]
+    },
+    "jpeg": {
+        "mimeType": "image/jpeg",
+        "convertsTo": ["png", "webp", "bmp", "pdf"]
+    },
+    "png": {
+        "mimeType": "image/png",
+        "convertsTo": ["jpg", "webp", "bmp", "pdf"]
+    },
+    "webp": {
+        "mimeType": "image/webp",
+        "convertsTo": ["jpg", "png", "bmp", "pdf"]
+    },
+    "bmp": {
+        "mimeType": "image/bmp",
+        "convertsTo": ["jpg", "png", "webp", "pdf"]
+    },
+    "pdf": {
+        "mimeType": "application/pdf",
+        "convertsTo": ["jpg", "png", "webp"]
+    }
 }
