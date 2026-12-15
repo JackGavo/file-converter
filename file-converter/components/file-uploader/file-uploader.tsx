@@ -69,7 +69,7 @@ export default function FileUploader() {
                 new Promise<never>((_, reject) => {
                     timeout = setTimeout(() => {
                         reject(new Error("Conversion timed out."));
-                    }, 3000);
+                    }, 15000);
                 })
             ]);
 
