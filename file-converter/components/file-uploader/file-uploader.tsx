@@ -88,6 +88,8 @@ export default function FileUploader() {
             setFileConverted(null);
 
         } catch (error) {
+            console.error("Conversion failed:", error);
+
             setErrorMessage(
                 error instanceof Error
                     ? error.message
