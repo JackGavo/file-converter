@@ -3,6 +3,7 @@
 ## Info
 
 Created using Next.js latest.
+Tested using Jest / React Testing Library
 
 ## Deploying on Vercel
 
