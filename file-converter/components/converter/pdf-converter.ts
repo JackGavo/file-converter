@@ -15,8 +15,8 @@ export async function ConvertToPdf(
     });
 
     pdf.addImage(
-        canvas.toDataURL("image/png"),
-        "PNG",
+        canvas,
+        "JPEG",
         0,
         0,
         canvas.width,
