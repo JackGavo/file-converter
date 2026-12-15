@@ -1,26 +1,26 @@
 {
     "jpg": {
         "mimeType": "image/jpeg",
-        "convertsTo": ["png", "webp", "bmp", "pdf"]
+        "convertsTo": ["jpeg", "png", "webp", "bmp", "pdf"]
     },
     "jpeg": {
         "mimeType": "image/jpeg",
-        "convertsTo": ["png", "webp", "bmp", "pdf"]
+        "convertsTo": ["jpg", "png", "webp", "bmp", "pdf"]
     },
     "png": {
         "mimeType": "image/png",
-        "convertsTo": ["jpg", "webp", "bmp", "pdf"]
+        "convertsTo": ["jpg","jpeg", "webp", "bmp", "pdf"]
     },
     "webp": {
         "mimeType": "image/webp",
-        "convertsTo": ["jpg", "png", "bmp", "pdf"]
+        "convertsTo": ["jpg", "jpeg", "png", "bmp", "pdf"]
     },
     "bmp": {
         "mimeType": "image/bmp",
-        "convertsTo": ["jpg", "png", "webp", "pdf"]
+        "convertsTo": ["jpg", "jpeg", "png", "webp", "pdf"]
     },
     "pdf": {
         "mimeType": "application/pdf",
-        "convertsTo": ["jpg", "png", "webp"]
+        "convertsTo": ["jpg", "jpeg", "png", "webp"]
     }
 }
