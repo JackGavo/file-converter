@@ -6,7 +6,7 @@ import data from "../../data/page.json";
 import { validateFile } from "../validator/validator";
 import { LoadingBar } from "../loading-bar/loading-bar";
 import { PromptClientDownload } from "../downloader/downloader";
-import { GetAvailableTypesForFile } from "../converter/converter";
+import { ConvertFile, GetAvailableTypesForFile } from "../converter/converter";
 
 export default function FileUploader() {
 
@@ -42,7 +42,9 @@ export default function FileUploader() {
 
     }
     
-    const handleConvert = () => {
+    const handleConvert = async () => {
+        if (!file) return;
+
         if (!fileTargetFormat) {
             setErrorMessage("Please select a file format.");
             return;
@@ -51,6 +53,54 @@ export default function FileUploader() {
         setErrorMessage(null);
         setUploadProgress(0);
         setIsConverting(true);
+
+        const progressInterval = setInterval(() => {
+            setUploadProgress((previous) =>
+                Math.min(previous + 5, 80)
+            );
+        }, 100);
+
+        let timeout: ReturnType<typeof setTimeout> | undefined;
+
+        try {
+            const convertedFile = await Promise.race([
+                ConvertFile(file, fileTargetFormat),
+
+                new Promise<never>((_, reject) => {
+                    timeout = setTimeout(() => {
+                        reject(new Error("Conversion timed out."));
+                    }, 3000);
+                })
+            ]);
+
+            clearInterval(progressInterval);
+            clearTimeout(timeout);
+
+            setUploadProgress(100);
+
+            // Allow the loading bar animation to finish
+            await new Promise(resolve => setTimeout(resolve, 300));
+
+            PromptClientDownload({ file: convertedFile });
+
+            setFile(null);
+            setFileTargetFormat(null);
+            setFileConverted(null);
+
+        } catch (error) {
+            setErrorMessage(
+                error instanceof Error
+                    ? error.message
+                    : "Conversion failed."
+            );
+
+        } finally {
+            clearInterval(progressInterval);
+            clearTimeout(timeout);
+
+            setIsConverting(false);
+            setUploadProgress(0);
+        }
     };
 
     // Dropdown for choosing what file format to convert to
